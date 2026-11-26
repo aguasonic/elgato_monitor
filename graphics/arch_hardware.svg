@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2a9d2a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2a6dd4"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#c62828"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="450" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Hardware Frame Buffer Subsystem Architecture</text>
+  <text x="450" y="56" text-anchor="middle" font-size="12" fill="#888">src/hardware/processor.mm  ·  include/hardware/processor.h</text>
+
+  <!-- External boundary -->
+  <rect x="20" y="70" width="860" height="530" rx="12" fill="#f8f8f8" stroke="#ccc" stroke-width="1.5"/>
+
+  <!-- Thread boundary: Capture Thread -->
+  <rect x="40" y="90" width="340" height="480" rx="10" fill="#e8f5e8" stroke="#2a9d2a" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="210" y="115" text-anchor="middle" font-size="14" font-weight="bold" fill="#2a9d2a">Capture Thread (delegate dispatch queue)</text>
+
+  <!-- Thread boundary: Render Thread -->
+  <rect x="520" y="90" width="340" height="480" rx="10" fill="#e3f2fd" stroke="#2a6dd4" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="690" y="115" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a4a8a">Render Thread (main thread)</text>
+
+  <!-- HardwareProcessor struct — centered between threads -->
+  <rect x="310" y="140" width="280" height="380" rx="10" fill="#fff3e0" stroke="#d47a2a" stroke-width="2.5"/>
+  <text x="450" y="168" text-anchor="middle" font-size="16" font-weight="bold" fill="#d47a2a">HardwareProcessor (struct)</text>
+  <text x="450" y="186" text-anchor="middle" font-size="11" fill="#888">Thread-safe frame buffer</text>
+
+  <!-- width field -->
+  <rect x="340" y="200" width="100" height="50" rx="6" fill="#ffe0b2" stroke="#d47a2a" stroke-width="1"/>
+  <text x="390" y="220" text-anchor="middle" font-size="12" font-weight="bold" fill="#d47a2a">width</text>
+  <text x="390" y="238" text-anchor="middle" font-size="10" fill="#555">int (1920)</text>
+
+  <!-- height field -->
+  <rect x="470" y="200" width="100" height="50" rx="6" fill="#ffe0b2" stroke="#d47a2a" stroke-width="1"/>
+  <text x="520" y="220" text-anchor="middle" font-size="12" font-weight="bold" fill="#d47a2a">height</text>
+  <text x="520" y="238" text-anchor="middle" font-size="10" fill="#555">int (1080)</text>
+
+  <!-- latestFrame atomic field — the key component -->
+  <rect x="340" y="270" width="240" height="120" rx="8" fill="#ffcc80" stroke="#e65100" stroke-width="2"/>
+  <text x="460" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#e65100">latestFrame</text>
+  <text x="460" y="313" text-anchor="middle" font-size="11" fill="#333">std::atomic&lt;CVPixelBufferRef&gt;</text>
+  <text x="460" y="333" text-anchor="middle" font-size="10" fill="#555">Atomic swap for thread safety</text>
+  <text x="460" y="351" text-anchor="middle" font-size="10" fill="#555">No mutex, no lock — lock-free</text>
+  <text x="460" y="371" text-anchor="middle" font-size="10" fill="#555">Retain/release via CFRetain/CFRelease</text>
+
+  <!-- C API — left side -->
+  <rect x="55" y="140" width="240" height="140" rx="8" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="1.5"/>
+  <text x="175" y="163" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a6d1a">C API — Submit Side</text>
+
+  <rect x="70" y="175" width="210" height="32" rx="4" fill="#a5d6a7" stroke="#2a9d2a" stroke-width="0.5"/>
+  <text x="175" y="195" text-anchor="middle" font-size="11" fill="#1b5e20">hardware_init(w, h)</text>
+
+  <rect x="70" y="212" width="210" height="32" rx="4" fill="#a5d6a7" stroke="#2a9d2a" stroke-width="0.5"/>
+  <text x="175" y="232" text-anchor="middle" font-size="11" fill="#1b5e20">hardware_submit_frame(proc, frame)</text>
+
+  <rect x="70" y="249" width="210" height="32" rx="4" fill="#a5d6a7" stroke="#2a9d2a" stroke-width="0.5"/>
+  <text x="175" y="269" text-anchor="middle" font-size="11" fill="#1b5e20">hardware_destroy(proc)</text>
+
+  <!-- C API — right side -->
+  <rect x="560" y="140" width="240" height="140" rx="8" fill="#bbdefb" stroke="#2a6dd4" stroke-width="1.5"/>
+  <text x="680" y="163" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a4a8a">C API — Acquire Side</text>
+
+  <rect x="575" y="175" width="210" height="32" rx="4" fill="#90caf9" stroke="#2a6dd4" stroke-width="0.5"/>
+  <text x="680" y="195" text-anchor="middle" font-size="11" fill="#0d47a1">hardware_acquire_frame(proc)</text>
+
+  <!-- submit_frame detail box -->
+  <rect x="55" y="310" width="240" height="170" rx="8" fill="#f1f8e9" stroke="#827717" stroke-width="1.5"/>
+  <text x="175" y="333" text-anchor="middle" font-size="12" font-weight="bold" fill="#827717">submit_frame() internals</text>
+
+  <text x="70" y="358" font-size="10" fill="#333">1. NULL check on proc and frame</text>
+  <text x="70" y="376" font-size="10" fill="#333">2. CFRetain(incomingFrame)</text>
+  <text x="70" y="394" font-size="10" fill="#333">   — take ownership</text>
+  <text x="70" y="418" font-size="10" fill="#333">3. latestFrame.exchange(newFrame)</text>
+  <text x="70" y="436" font-size="10" fill="#333">   — atomic swap, returns old</text>
+  <text x="70" y="454" font-size="10" fill="#333">4. if (oldFrame) CFRelease(oldFrame)</text>
+  <text x="70" y="472" font-size="10" fill="#333">   — drop previous frame</text>
+  <text x="70" y="496" font-size="10" fill="#555">Caller must NOT release frame</text>
+
+  <!-- acquire_frame detail box -->
+  <rect x="560" y="310" width="240" height="170" rx="8" fill="#e3f2fd" stroke="#2a6dd4" stroke-width="1.5"/>
+  <text x="680" y="333" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a4a8a">acquire_frame() internals</text>
+
+  <text x="575" y="358" font-size="10" fill="#333">1. NULL check on proc</text>
+  <text x="575" y="376" font-size="10" fill="#333">2. latestFrame.load()</text>
+  <text x="575" y="394" font-size="10" fill="#333">   — atomic load (no swap)</text>
+  <text x="575" y="418" font-size="10" fill="#333">3. if (!frame) return nullptr</text>
+  <text x="575" y="436" font-size="10" fill="#333">4. CFRetain(frame)</text>
+  <text x="575" y="454" font-size="10" fill="#333">   — caller must CFRelease</text>
+  <text x="575" y="478" font-size="10" fill="#555">Returns retained reference.</text>
+  <text x="575" y="492" font-size="10" fill="#555">Caller owns the buffer.</text>
+
+  <!-- Arrow: submit → latestFrame -->
+  <line x1="295" y1="225" x2="340" y2="310" stroke="#2a9d2a" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="270" y="265" font-size="10" fill="#2a9d2a">exchange()</text>
+
+  <!-- Arrow: latestFrame → acquire -->
+  <line x1="580" y1="310" x2="620" y2="225" stroke="#2a6dd4" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="590" y="265" font-size="10" fill="#2a6dd4">load()</text>
+
+  <!-- Ownership note -->
+  <rect x="310" y="430" width="280" height="80" rx="8" fill="#fce4ec" stroke="#c62828" stroke-width="1.5"/>
+  <text x="450" y="453" text-anchor="middle" font-size="12" font-weight="bold" fill="#c62828">Ownership Model</text>
+  <text x="330" y="473" font-size="10" fill="#333">submit: CFRetain incoming, CFRelease old</text>
+  <text x="330" y="491" font-size="10" fill="#333">acquire: CFRetain for caller</text>
+  <text x="330" y="509" font-size="10" fill="#333">destroy: CFRelease remaining frame</text>
+
+</svg>

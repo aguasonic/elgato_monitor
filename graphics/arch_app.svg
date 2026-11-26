@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 820" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2a9d2a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2a6dd4"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#c62828"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#d47a2a"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="480" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">App Subsystem Architecture</text>
+  <text x="480" y="56" text-anchor="middle" font-size="12" fill="#888">src/app/main.cpp  ·  include/app/main.h</text>
+
+  <!-- External boundary -->
+  <rect x="20" y="70" width="920" height="730" rx="12" fill="#f8f8f8" stroke="#ccc" stroke-width="1.5"/>
+
+  <!-- main() function -->
+  <rect x="40" y="90" width="880" height="700" rx="10" fill="#fff3e0" stroke="#d47a2a" stroke-width="2"/>
+  <text x="480" y="118" text-anchor="middle" font-size="16" font-weight="bold" fill="#d47a2a">main() — Application Entry Point</text>
+
+  <!-- PipelineState struct -->
+  <rect x="40" y="135" width="280" height="160" rx="8" fill="#ffe0b2" stroke="#e65100" stroke-width="2"/>
+  <text x="180" y="158" text-anchor="middle" font-size="14" font-weight="bold" fill="#e65100">PipelineState (struct)</text>
+  <text x="180" y="174" text-anchor="middle" font-size="10" fill="#888">Shared between callback &amp; render loop</text>
+
+  <rect x="55" y="185" width="250" height="32" rx="4" fill="#ffcc80" stroke="#e65100" stroke-width="0.5"/>
+  <text x="180" y="205" text-anchor="middle" font-size="11" fill="#333">std::atomic&lt;bool&gt; running {true}</text>
+
+  <rect x="55" y="222" width="250" height="32" rx="4" fill="#ffcc80" stroke="#e65100" stroke-width="0.5"/>
+  <text x="180" y="242" text-anchor="middle" font-size="11" fill="#333">HardwareProcessor* processor</text>
+
+  <rect x="55" y="259" width="250" height="32" rx="4" fill="#ffcc80" stroke="#e65100" stroke-width="0.5"/>
+  <text x="180" y="279" text-anchor="middle" font-size="11" fill="#333">RenderContext* renderer</text>
+
+  <!-- Signal handling -->
+  <rect x="40" y="310" width="280" height="200" rx="8" fill="#fce4ec" stroke="#c62828" stroke-width="2"/>
+  <text x="180" y="333" text-anchor="middle" font-size="14" font-weight="bold" fill="#c62828">Signal Handling</text>
+
+  <rect x="55" y="345" width="250" height="32" rx="4" fill="#f8bbd0" stroke="#c62828" stroke-width="0.5"/>
+  <text x="180" y="365" text-anchor="middle" font-size="11" fill="#333">std::promise&lt;void&gt; g_signalPromise</text>
+
+  <rect x="55" y="382" width="250" height="32" rx="4" fill="#f8bbd0" stroke="#c62828" stroke-width="0.5"/>
+  <text x="180" y="402" text-anchor="middle" font-size="11" fill="#333">signal_handler(int sig)</text>
+
+  <rect x="55" y="419" width="250" height="32" rx="4" fill="#f8bbd0" stroke="#c62828" stroke-width="0.5"/>
+  <text x="180" y="439" text-anchor="middle" font-size="11" fill="#333">Handles: SIGINT, SIGHUP, SIGTERM</text>
+
+  <rect x="55" y="456" width="250" height="32" rx="4" fill="#f8bbd0" stroke="#c62828" stroke-width="0.5"/>
+  <text x="180" y="476" text-anchor="middle" font-size="11" fill="#333">promise.set_value() → future ready</text>
+
+  <rect x="55" y="493" width="250" height="32" rx="4" fill="#f8bbd0" stroke="#c62828" stroke-width="0.5"/>
+  <text x="180" y="513" text-anchor="middle" font-size="11" fill="#333">check_signal(future) — non-blocking</text>
+
+  <!-- onFrameAvailable callback -->
+  <rect x="40" y="530" width="280" height="150" rx="8" fill="#e8f5e8" stroke="#2a9d2a" stroke-width="2"/>
+  <text x="180" y="553" text-anchor="middle" font-size="14" font-weight="bold" fill="#2a9d2a">onFrameAvailable() — Callback</text>
+  <text x="180" y="567" text-anchor="middle" font-size="10" fill="#888">Invoked from capture dispatch queue</text>
+
+  <rect x="55" y="578" width="250" height="28" rx="4" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="0.5"/>
+  <text x="180" y="596" text-anchor="middle" font-size="10" fill="#333">1. Cast userData → PipelineState*</text>
+
+  <rect x="55" y="610" width="250" height="28" rx="4" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="0.5"/>
+  <text x="180" y="628" text-anchor="middle" font-size="10" fill="#333">2. NULL check state &amp; processor</text>
+
+  <rect x="55" y="642" width="250" height="28" rx="4" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="0.5"/>
+  <text x="180" y="660" text-anchor="middle" font-size="10" fill="#333">3. hardware_submit_frame(proc, buf)</text>
+
+  <!-- Initialization phase -->
+  <rect x="360" y="135" width="560" height="230" rx="10" fill="#e3f2fd" stroke="#2a6dd4" stroke-width="2"/>
+  <text x="640" y="160" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a4a8a">Phase 1: Initialization</text>
+
+  <rect x="380" y="175" width="520" height="36" rx="6" fill="#bbdefb" stroke="#2a6dd4" stroke-width="1"/>
+  <text x="640" y="198" text-anchor="middle" font-size="12" fill="#333">1. hardware_init(1920, 1080) → processor</text>
+
+  <rect x="380" y="217" width="520" height="36" rx="6" fill="#bbdefb" stroke="#2a6dd4" stroke-width="1"/>
+  <text x="640" y="240" text-anchor="middle" font-size="12" fill="#333">2. render_init("Elgato Facecam 4K", 1920, 1080) → renderer</text>
+
+  <rect x="380" y="259" width="520" height="36" rx="6" fill="#bbdefb" stroke="#2a6dd4" stroke-width="1"/>
+  <text x="640" y="282" text-anchor="middle" font-size="12" fill="#333">3. capture_init(1920, 1080, 30) → capture</text>
+
+  <rect x="380" y="301" width="520" height="36" rx="6" fill="#bbdefb" stroke="#2a6dd4" stroke-width="1"/>
+  <text x="640" y="324" text-anchor="middle" font-size="12" fill="#333">4. Wire callback: capture_set_frame_callback(capture, onFrameAvailable, &amp;state)</text>
+
+  <rect x="380" y="343" width="520" height="36" rx="6" fill="#bbdefb" stroke="#2a6dd4" stroke-width="1"/>
+  <text x="640" y="366" text-anchor="middle" font-size="12" fill="#333">5. signalFuture = promise.get_future(); install_signal_handlers()</text>
+
+  <!-- Render loop phase -->
+  <rect x="360" y="385" width="560" height="230" rx="10" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+  <text x="640" y="410" text-anchor="middle" font-size="15" font-weight="bold" fill="#7b1fa2">Phase 2: Main Render Loop (while running)</text>
+
+  <rect x="380" y="425" width="520" height="36" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="640" y="448" text-anchor="middle" font-size="12" fill="#333">A. check_signal(signalFuture) → if ready, break</text>
+
+  <rect x="380" y="467" width="520" height="36" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="640" y="490" text-anchor="middle" font-size="12" fill="#333">B. render_poll_events(renderer) → if quit, break</text>
+
+  <rect x="380" y="509" width="520" height="36" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="640" y="532" text-anchor="middle" font-size="12" fill="#333">C. frame = hardware_acquire_frame(processor)</text>
+
+  <rect x="380" y="551" width="520" height="36" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="640" y="574" text-anchor="middle" font-size="12" fill="#333">D. if (frame) { render_update(renderer, frame); CFRelease(frame) }</text>
+
+  <rect x="380" y="593" width="520" height="36" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="640" y="616" text-anchor="middle" font-size="12" fill="#333">E. sleep(33ms) — ~30fps pacing</text>
+
+  <!-- Shutdown phase -->
+  <rect x="360" y="635" width="560" height="160" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+  <text x="640" y="660" text-anchor="middle" font-size="15" font-weight="bold" fill="#c62828">Phase 3: Shutdown (reverse order)</text>
+
+  <rect x="380" y="675" width="520" height="32" rx="6" fill="#ffcdd2" stroke="#c62828" stroke-width="1"/>
+  <text x="640" y="695" text-anchor="middle" font-size="12" fill="#333">1. capture_stop(capture) — stop session</text>
+
+  <rect x="380" y="712" width="520" height="32" rx="6" fill="#ffcdd2" stroke="#c62828" stroke-width="1"/>
+  <text x="640" y="732" text-anchor="middle" font-size="12" fill="#333">2. capture_destroy(capture) — release resources</text>
+
+  <rect x="380" y="749" width="520" height="32" rx="6" fill="#ffcdd2" stroke="#c62828" stroke-width="1"/>
+  <text x="640" y="769" text-anchor="middle" font-size="12" fill="#333">3. render_destroy(renderer) — close window, release Metal</text>
+
+  <rect x="380" y="786" width="520" height="32" rx="6" fill="#ffcdd2" stroke="#c62828" stroke-width="1"/>
+  <text x="640" y="806" text-anchor="middle" font-size="12" fill="#333">4. hardware_destroy(processor) — release frame buffer</text>
+
+  <!-- Arrows: init → loop → shutdown -->
+  <line x1="640" y1="365" x2="640" y2="385" stroke="#7b1fa2" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="640" y1="615" x2="640" y2="635" stroke="#c62828" stroke-width="2" marker-end="url(#arrowRed)"/>
+
+  <!-- Loop arrow -->
+  <path d="M 920 445 Q 940 445 940 509 Q 940 570 920 570" fill="none" stroke="#7b1fa2" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="948" y="510" font-size="10" fill="#7b1fa2">loop</text>
+
+  <!-- Callback arrow to hardware -->
+  <line x1="320" y1="640" x2="360" y2="530" stroke="#2a9d2a" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowGreen)"/>
+  <text x="300" y="590" font-size="10" fill="#2a9d2a">submit →</text>
+
+  <!-- Main thread note -->
+  <rect x="40" y="695" width="280" height="85" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="180" y="718" text-anchor="middle" font-size="12" font-weight="bold" fill="#f57f17">Threading Note</text>
+  <text x="55" y="738" font-size="10" fill="#333">Render loop runs on MAIN thread</text>
+  <text x="55" y="754" font-size="10" fill="#333">(Cocoa NSApplication requirement)</text>
+  <text x="55" y="770" font-size="10" fill="#333">Signal check is non-blocking</text>
+  <text x="55" y="786" font-size="10" fill="#333">Capture callback on separate GCD queue</text>
+
+</svg>

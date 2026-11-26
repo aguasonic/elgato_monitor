@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#2a9d2a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#2a6dd4"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#d47a2a"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#7b1fa2"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="12" markerHeight="8" refX="12" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#c62828"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="600" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">elgato_monitor — System Architecture</text>
+  <text x="600" y="58" text-anchor="middle" font-size="13" fill="#888">Cocoa/Metal NV12 camera viewer  ·  C++23  ·  macOS 27.2</text>
+
+  <!-- Background -->
+  <rect x="0" y="70" width="1200" height="740" rx="12" fill="#fafafa" stroke="#ddd" stroke-width="1"/>
+
+  <!-- ==================== USB CAMERA ==================== -->
+  <rect x="30" y="100" width="180" height="130" rx="10" fill="#fff3e0" stroke="#d47a2a" stroke-width="2.5"/>
+  <text x="120" y="130" text-anchor="middle" font-size="15" font-weight="bold" fill="#d47a2a">USB Camera</text>
+  <text x="120" y="152" text-anchor="middle" font-size="12" fill="#555">Elgato Facecam 4K</text>
+  <text x="120" y="172" text-anchor="middle" font-size="11" fill="#333">NV12 output</text>
+  <text x="120" y="190" text-anchor="middle" font-size="11" fill="#333">1920×1080 @ 30fps</text>
+  <text x="120" y="210" text-anchor="middle" font-size="10" fill="#888">Full-range BT.709</text>
+
+  <!-- ==================== CAPTURE SUBSYSTEM ==================== -->
+  <rect x="260" y="100" width="300" height="350" rx="12" fill="#e8f5e8" stroke="#2a9d2a" stroke-width="2.5"/>
+  <text x="410" y="128" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a6d1a">CAPTURE</text>
+  <text x="410" y="144" text-anchor="middle" font-size="10" fill="#888">src/capture/camera.mm</text>
+
+  <!-- Capture internal components -->
+  <rect x="280" y="155" width="260" height="55" rx="6" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="1"/>
+  <text x="410" y="175" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a6d1a">AVCaptureSession</text>
+  <text x="410" y="193" text-anchor="middle" font-size="10" fill="#333">Preset 1920×1080, begin/commitConfiguration</text>
+
+  <rect x="280" y="218" width="120" height="55" rx="6" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="1"/>
+  <text x="340" y="238" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a6d1a">Device</text>
+  <text x="340" y="256" text-anchor="middle" font-size="10" fill="#333">Elgato discovery</text>
+
+  <rect x="420" y="218" width="120" height="55" rx="6" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="1"/>
+  <text x="480" y="238" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a6d1a">VideoOutput</text>
+  <text x="480" y="256" text-anchor="middle" font-size="10" fill="#333">NV12 pixel format</text>
+
+  <rect x="280" y="281" width="260" height="55" rx="6" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="1"/>
+  <text x="410" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a6d1a">CaptureDelegate</text>
+  <text x="410" y="319" text-anchor="middle" font-size="10" fill="#333">didOutputSampleBuffer → callback</text>
+
+  <rect x="280" y="344" width="120" height="55" rx="6" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="1"/>
+  <text x="340" y="364" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a6d1a">GCD Queue</text>
+  <text x="340" y="382" text-anchor="middle" font-size="10" fill="#333">dispatch_queue_t</text>
+
+  <rect x="420" y="344" width="120" height="55" rx="6" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="1"/>
+  <text x="480" y="364" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a6d1a">FrameCallback</text>
+  <text x="480" y="382" text-anchor="middle" font-size="10" fill="#333">→ onFrameAvailable</text>
+
+  <rect x="280" y="407" width="260" height="30" rx="6" fill="#a5d6a7" stroke="#2a9d2a" stroke-width="1"/>
+  <text x="410" y="426" text-anchor="middle" font-size="11" fill="#1b5e20">C API: capture_init / start / stop / destroy</text>
+
+  <!-- ==================== HARDWARE SUBSYSTEM ==================== -->
+  <rect x="620" y="100" width="260" height="350" rx="12" fill="#fff3e0" stroke="#d47a2a" stroke-width="2.5"/>
+  <text x="750" y="128" text-anchor="middle" font-size="16" font-weight="bold" fill="#d47a2a">HARDWARE</text>
+  <text x="750" y="144" text-anchor="middle" font-size="10" fill="#888">src/hardware/processor.mm</text>
+
+  <!-- Hardware internal components -->
+  <rect x="640" y="155" width="220" height="80" rx="8" fill="#ffe0b2" stroke="#e65100" stroke-width="2"/>
+  <text x="750" y="180" text-anchor="middle" font-size="13" font-weight="bold" fill="#e65100">Atomic Frame Buffer</text>
+  <text x="750" y="198" text-anchor="middle" font-size="11" fill="#333">std::atomic&lt;CVPixelBufferRef&gt;</text>
+  <text x="750" y="216" text-anchor="middle" font-size="10" fill="#555">Lock-free thread sync</text>
+
+  <rect x="640" y="245" width="100" height="55" rx="6" fill="#ffe0b2" stroke="#d47a2a" stroke-width="1"/>
+  <text x="690" y="265" text-anchor="middle" font-size="11" font-weight="bold" fill="#d47a2a">submit</text>
+  <text x="690" y="283" text-anchor="middle" font-size="10" fill="#333">exchange() + CFRetain</text>
+
+  <rect x="760" y="245" width="100" height="55" rx="6" fill="#ffe0b2" stroke="#d47a2a" stroke-width="1"/>
+  <text x="810" y="265" text-anchor="middle" font-size="11" font-weight="bold" fill="#d47a2a">acquire</text>
+  <text x="810" y="283" text-anchor="middle" font-size="10" fill="#333">load() + CFRetain</text>
+
+  <rect x="640" y="310" width="220" height="30" rx="6" fill="#ffcc80" stroke="#d47a2a" stroke-width="1"/>
+  <text x="750" y="329" text-anchor="middle" font-size="11" fill="#e65100">C API: hardware_init / submit / acquire / destroy</text>
+
+  <!-- Thread labels -->
+  <rect x="640" y="355" width="220" height="35" rx="6" fill="#fff8e1" stroke="#f9a825" stroke-width="1"/>
+  <text x="750" y="378" text-anchor="middle" font-size="10" fill="#f57f17">← capture thread      render thread →</text>
+
+  <rect x="640" y="398" width="220" height="35" rx="6" fill="#fff8e1" stroke="#f9a825" stroke-width="1"/>
+  <text x="750" y="421" text-anchor="middle" font-size="10" fill="#555">No VideoToolbox conversion needed</text>
+
+  <!-- ==================== RENDER SUBSYSTEM ==================== -->
+  <rect x="940" y="100" width="230" height="350" rx="12" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2.5"/>
+  <text x="1055" y="128" text-anchor="middle" font-size="16" font-weight="bold" fill="#7b1fa2">RENDER</text>
+  <text x="1055" y="144" text-anchor="middle" font-size="10" fill="#888">src/render/renderer.mm</text>
+
+  <!-- Render internal components -->
+  <rect x="960" y="155" width="190" height="55" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="1055" y="175" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a148c">NSWindow</text>
+  <text x="1055" y="193" text-anchor="middle" font-size="10" fill="#333">Cocoa window + CAMetalLayer</text>
+
+  <rect x="960" y="218" width="190" height="55" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="1055" y="238" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a148c">Metal Pipeline</text>
+  <text x="1055" y="256" text-anchor="middle" font-size="10" fill="#333">vertex_func + fragment_func_nv12</text>
+
+  <rect x="960" y="281" width="190" height="55" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="1055" y="301" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a148c">Texture Cache</text>
+  <text x="1055" y="319" text-anchor="middle" font-size="10" fill="#333">CVMetalTextureCache</text>
+
+  <rect x="960" y="344" width="190" height="55" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="1055" y="364" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a148c">BT.709 Shader</text>
+  <text x="1055" y="382" text-anchor="middle" font-size="10" fill="#333">Y→R8, UV→RG8 → RGB</text>
+
+  <rect x="960" y="407" width="190" height="30" rx="6" fill="#d1c4e9" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="1055" y="426" text-anchor="middle" font-size="11" fill="#4a148c">C API: render_init / update / poll / destroy</text>
+
+  <!-- ==================== APP SUBSYSTEM ==================== -->
+  <rect x="30" y="490" width="560" height="280" rx="12" fill="#e3f2fd" stroke="#2a6dd4" stroke-width="2.5"/>
+  <text x="310" y="518" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a4a8a">APP (Orchestrator)</text>
+  <text x="310" y="534" text-anchor="middle" font-size="10" fill="#888">src/app/main.cpp</text>
+
+  <!-- App components -->
+  <rect x="50" y="545" width="160" height="65" rx="6" fill="#bbdefb" stroke="#2a6dd4" stroke-width="1"/>
+  <text x="130" y="565" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a4a8a">PipelineState</text>
+  <text x="130" y="582" text-anchor="middle" font-size="10" fill="#333">running (atomic bool)</text>
+  <text x="130" y="598" text-anchor="middle" font-size="10" fill="#333">processor*, renderer*</text>
+
+  <rect x="230" y="545" width="160" height="65" rx="6" fill="#bbdefb" stroke="#2a6dd4" stroke-width="1"/>
+  <text x="310" y="565" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a4a8a">Signal Handler</text>
+  <text x="310" y="582" text-anchor="middle" font-size="10" fill="#333">promise/future pattern</text>
+  <text x="310" y="598" text-anchor="middle" font-size="10" fill="#333">SIGINT, SIGHUP, SIGTERM</text>
+
+  <rect x="410" y="545" width="160" height="65" rx="6" fill="#bbdefb" stroke="#2a6dd4" stroke-width="1"/>
+  <text x="490" y="565" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a4a8a">Render Loop</text>
+  <text x="490" y="582" text-anchor="middle" font-size="10" fill="#333">check_signal → poll_events</text>
+  <text x="490" y="598" text-anchor="middle" font-size="10" fill="#333">acquire → render → sleep</text>
+
+  <!-- Lifecycle phases -->
+  <rect x="50" y="625" width="520" height="45" rx="6" fill="#bbdefb" stroke="#2a6dd4" stroke-width="1"/>
+  <text x="310" y="645" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a4a8a">Lifecycle: init(hardware) → init(render) → init(capture) → start → loop → shutdown (reverse)</text>
+
+  <!-- onFrameAvailable callback -->
+  <rect x="50" y="680" width="520" height="45" rx="6" fill="#c5cae9" stroke="#283593" stroke-width="1"/>
+  <text x="310" y="700" text-anchor="middle" font-size="12" font-weight="bold" fill="#283593">onFrameAvailable(pixelBuffer, userData) → hardware_submit_frame()</text>
+  <text x="310" y="716" text-anchor="middle" font-size="10" fill="#555">Bridges capture callback → hardware buffer</text>
+
+  <!-- Threading note -->
+  <rect x="50" y="735" width="520" height="25" rx="6" fill="#fff8e1" stroke="#f9a825" stroke-width="1"/>
+  <text x="310" y="752" text-anchor="middle" font-size="10" fill="#f57f17">Main thread: render loop + Cocoa events  ·  Background thread: capture delegate callback</text>
+
+  <!-- ==================== DISPLAY ==================== -->
+  <rect x="620" y="490" width="260" height="130" rx="10" fill="#ede7f6" stroke="#7b1fa2" stroke-width="2.5"/>
+  <text x="750" y="520" text-anchor="middle" font-size="15" font-weight="bold" fill="#7b1fa2">Display</text>
+  <text x="750" y="542" text-anchor="middle" font-size="12" fill="#555">macOS Window Server</text>
+  <text x="750" y="562" text-anchor="middle" font-size="11" fill="#333">CAMetalLayer → BGRA8Unorm</text>
+  <text x="750" y="582" text-anchor="middle" font-size="11" fill="#333">displaySyncEnabled = YES</text>
+  <text x="750" y="602" text-anchor="middle" font-size="10" fill="#888">~30fps, V-sync</text>
+
+  <!-- ==================== macOS FRAMEWORKS ==================== -->
+  <rect x="940" y="490" width="230" height="280" rx="12" fill="#e8f5e8" stroke="#2a9d2a" stroke-width="2.5"/>
+  <text x="1055" y="518" text-anchor="middle" font-size="15" font-weight="bold" fill="#1a6d1a">macOS Frameworks</text>
+
+  <rect x="960" y="535" width="190" height="35" rx="6" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="1"/>
+  <text x="1055" y="556" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a6d1a">AVFoundation</text>
+
+  <rect x="960" y="578" width="190" height="35" rx="6" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="1"/>
+  <text x="1055" y="599" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a6d1a">CoreMedia / CoreVideo</text>
+
+  <rect x="960" y="621" width="190" height="35" rx="6" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="1"/>
+  <text x="1055" y="642" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a6d1a">Metal / MetalKit</text>
+
+  <rect x="960" y="664" width="190" height="35" rx="6" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="1"/>
+  <text x="1055" y="685" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a6d1a">AppKit / QuartzCore</text>
+
+  <rect x="960" y="707" width="190" height="35" rx="6" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="1"/>
+  <text x="1055" y="728" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a6d1a">Foundation</text>
+
+  <rect x="960" y="750" width="190" height="35" rx="6" fill="#c8e6c9" stroke="#2a9d2a" stroke-width="1"/>
+  <text x="1055" y="771" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a6d1a">Grand Central Dispatch</text>
+
+  <!-- ==================== DATA FLOW ARROWS ==================== -->
+
+  <!-- Camera → Capture -->
+  <line x1="210" y1="165" x2="260" y2="180" stroke="#d47a2a" stroke-width="2.5" marker-end="url(#arrowOrange)"/>
+  <text x="195" y="155" font-size="10" fill="#d47a2a" font-weight="bold">NV12 frames</text>
+
+  <!-- Capture → Hardware (callback path) -->
+  <line x1="560" y1="370" x2="620" y2="270" stroke="#2a9d2a" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <text x="555" y="310" font-size="10" fill="#2a9d2a" font-weight="bold">CVPixelBuffer</text>
+  <text x="555" y="324" font-size="9" fill="#2a9d2a">submit_frame</text>
+
+  <!-- Hardware → Render (acquire path) -->
+  <line x1="880" y1="270" x2="940" y2="280" stroke="#2a6dd4" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <text x="890" y="260" font-size="10" fill="#2a6dd4" font-weight="bold">CVPixelBuffer</text>
+  <text x="890" y="274" font-size="9" fill="#2a6dd4">acquire_frame</text>
+
+  <!-- Render → Display -->
+  <line x1="1055" y1="450" x2="750" y2="490" stroke="#7b1fa2" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+  <text x="910" y="460" font-size="10" fill="#7b1fa2" font-weight="bold">BGRA8Unorm</text>
+  <text x="910" y="474" font-size="9" fill="#7b1fa2">presentDrawable</text>
+
+  <!-- App → Capture (control) -->
+  <line x1="310" y1="490" x2="410" y2="450" stroke="#2a6dd4" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowBlue)"/>
+  <text x="310" y="470" font-size="9" fill="#2a6dd4">control</text>
+
+  <!-- App → Hardware (control) -->
+  <line x1="400" y1="490" x2="750" y2="450" stroke="#2a6dd4" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowBlue)"/>
+  <text x="540" y="470" font-size="9" fill="#2a6dd4">control</text>
+
+  <!-- App → Render (control) -->
+  <line x1="450" y1="490" x2="1055" y2="450" stroke="#2a6dd4" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowBlue)"/>
+  <text x="730" y="465" font-size="9" fill="#2a6dd4">control</text>
+
+  <!-- Framework connections (dotted) -->
+  <line x1="1055" y1="535" x2="410" y2="450" stroke="#2a9d2a" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="1055" y1="578" x2="750" y2="450" stroke="#2a9d2a" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="1055" y1="621" x2="1055" y2="450" stroke="#2a9d2a" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="1055" y1="664" x2="1055" y2="450" stroke="#2a9d2a" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- Legend -->
+  <rect x="30" y="785" width="560" height="30" rx="6" fill="#f5f5f5" stroke="#ccc" stroke-width="1"/>
+  <text x="310" y="804" text-anchor="middle" font-size="10" fill="#888">Solid arrows = data flow  ·  Dashed arrows = control flow  ·  Dotted lines = framework dependencies</text>
+
+</svg>
