@@ -1,0 +1,29 @@
+
+[capture] Exit.
+[ipc] Capture process exited (status 0)
+[ipc] Read thread exiting. Total frames received: 109
+[ipc] Read thread joined
+[ipc] IPC struct deleted
+render_destroy: start
+render_destroy: shutdownFlag set
+render_destroy: draining render queue...
+render_destroy: render queue drained
+render_destroy: creating GPU fence...
+render_destroy: committing fence...
+render_destroy: waiting for fence...
+render_destroy: fence completed
+render_destroy: nextSlot cleaned up
+render_destroy: about to clean timers/delegates
+render_destroy: keepAliveTimer=0x0
+render_destroy: window=0x7b4d736300, delegate=0x7b4d49a910
+render_destroy: niling window delegate
+render_destroy: window delegate niled
+render_destroy: niling windowDelegate ctx
+render_destroy: releasing windowDelegate
+render_destroy: windowDelegate released
+render_destroy: timerTarget=0x0
+render_destroy: ordering window out
+render_destroy: window ordered out
+zsh: segmentation fault  ./elgato_monitor
+
+

@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 860" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2a6dd4"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7b1fa2"/>
+    </marker>
+    <marker id="arrowTeal" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#00838f"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="480" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Render Subsystem Architecture</text>
+  <text x="480" y="56" text-anchor="middle" font-size="12" fill="#888">src/render/renderer.mm  ·  include/render/renderer.h</text>
+
+  <!-- External boundary -->
+  <rect x="20" y="70" width="920" height="780" rx="12" fill="#f8f8f8" stroke="#ccc" stroke-width="1.5"/>
+
+  <!-- macOS Frameworks -->
+  <rect x="40" y="90" width="880" height="90" rx="8" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="480" y="112" text-anchor="middle" font-size="14" font-weight="bold" fill="#7b1fa2">macOS Frameworks (External)</text>
+
+  <rect x="55" y="125" width="140" height="45" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="125" y="145" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a148c">AppKit</text>
+  <text x="125" y="160" text-anchor="middle" font-size="10" fill="#333">NSWindow, NSApplication</text>
+
+  <rect x="210" y="125" width="150" height="45" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="285" y="145" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a148c">QuartzCore</text>
+  <text x="285" y="160" text-anchor="middle" font-size="10" fill="#333">CAMetalLayer</text>
+
+  <rect x="375" y="125" width="120" height="45" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="435" y="145" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a148c">Metal</text>
+  <text x="435" y="160" text-anchor="middle" font-size="10" fill="#333">MTLDevice, MTLCommandQueue</text>
+
+  <rect x="510" y="125" width="140" height="45" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="580" y="145" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a148c">CoreVideo</text>
+  <text x="580" y="160" text-anchor="middle" font-size="10" fill="#333">CVMetalTextureCache</text>
+
+  <rect x="665" y="125" width="140" height="45" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1"/>
+  <text x="735" y="145" text-anchor="middle" font-size="12" font-weight="bold" fill="#4a148c">CoreMedia</text>
+  <text x="735" y="160" text-anchor="middle" font-size="10" fill="#333">CMFormatDescription</text>
+
+  <!-- RenderContext struct -->
+  <rect x="40" y="200" width="500" height="320" rx="10" fill="#e8eaf6" stroke="#283593" stroke-width="2"/>
+  <text x="290" y="228" text-anchor="middle" font-size="16" font-weight="bold" fill="#283593">RenderContext (struct, opaque C handle)</text>
+
+  <!-- window field -->
+  <rect x="60" y="245" width="160" height="65" rx="6" fill="#c5cae9" stroke="#283593" stroke-width="1"/>
+  <text x="140" y="265" text-anchor="middle" font-size="12" font-weight="bold" fill="#283593">window</text>
+  <text x="140" y="282" text-anchor="middle" font-size="10" fill="#333">NSWindow*</text>
+  <text x="140" y="296" text-anchor="middle" font-size="9" fill="#555">Cocoa window with</text>
+  <text x="140" y="308" text-anchor="middle" font-size="9" fill="#555">CAMetalLayer as layer</text>
+
+  <!-- device field -->
+  <rect x="240" y="245" width="120" height="65" rx="6" fill="#c5cae9" stroke="#283593" stroke-width="1"/>
+  <text x="300" y="265" text-anchor="middle" font-size="12" font-weight="bold" fill="#283593">device</text>
+  <text x="300" y="282" text-anchor="middle" font-size="10" fill="#333">id&lt;MTLDevice&gt;</text>
+  <text x="300" y="296" text-anchor="middle" font-size="9" fill="#555">Default GPU</text>
+
+  <!-- commandQueue field -->
+  <rect x="380" y="245" width="140" height="65" rx="6" fill="#c5cae9" stroke="#283593" stroke-width="1"/>
+  <text x="450" y="265" text-anchor="middle" font-size="12" font-weight="bold" fill="#283593">commandQueue</text>
+  <text x="450" y="282" text-anchor="middle" font-size="10" fill="#333">id&lt;MTLCommandQueue&gt;</text>
+  <text x="450" y="296" text-anchor="middle" font-size="9" fill="#555">Single queue</text>
+
+  <!-- defaultLibrary field -->
+  <rect x="60" y="320" width="160" height="65" rx="6" fill="#c5cae9" stroke="#283593" stroke-width="1"/>
+  <text x="140" y="340" text-anchor="middle" font-size="12" font-weight="bold" fill="#283593">defaultLibrary</text>
+  <text x="140" y="357" text-anchor="middle" font-size="10" fill="#333">id&lt;MTLLibrary&gt;</text>
+  <text x="140" y="371" text-anchor="middle" font-size="9" fill="#555">Runtime-compiled shader</text>
+
+  <!-- pipelineState field -->
+  <rect x="240" y="320" width="160" height="65" rx="6" fill="#c5cae9" stroke="#283593" stroke-width="1"/>
+  <text x="320" y="340" text-anchor="middle" font-size="12" font-weight="bold" fill="#283593">pipelineState</text>
+  <text x="320" y="357" text-anchor="middle" font-size="10" fill="#333">id&lt;MTLRenderPipelineState&gt;</text>
+  <text x="320" y="371" text-anchor="middle" font-size="9" fill="#555">vertex_func + fragment_func_nv12</text>
+
+  <!-- textureCache field -->
+  <rect x="420" y="320" width="100" height="65" rx="6" fill="#c5cae9" stroke="#283593" stroke-width="1"/>
+  <text x="470" y="340" text-anchor="middle" font-size="12" font-weight="bold" fill="#283593">textureCache</text>
+  <text x="470" y="357" text-anchor="middle" font-size="10" fill="#333">CVMetalTextureCacheRef</text>
+
+  <!-- Dimensions and state -->
+  <rect x="60" y="400" width="160" height="65" rx="6" fill="#c5cae9" stroke="#283593" stroke-width="1"/>
+  <text x="140" y="420" text-anchor="middle" font-size="12" font-weight="bold" fill="#283593">width / height</text>
+  <text x="140" y="437" text-anchor="middle" font-size="10" fill="#333">int (1920 / 1080)</text>
+  <text x="140" y="455" text-anchor="middle" font-size="9" fill="#555">Window dimensions</text>
+
+  <rect x="240" y="400" width="160" height="65" rx="6" fill="#c5cae9" stroke="#283593" stroke-width="1"/>
+  <text x="320" y="420" text-anchor="middle" font-size="12" font-weight="bold" fill="#283593">shouldClose</text>
+  <text x="320" y="437" text-anchor="middle" font-size="10" fill="#333">bool</text>
+  <text x="320" y="455" text-anchor="middle" font-size="9" fill="#555">Window close flag</text>
+
+  <!-- Metal Shader Detail -->
+  <rect x="570" y="200" width="350" height="320" rx="10" fill="#ede7f6" stroke="#7b1fa2" stroke-width="2"/>
+  <text x="745" y="228" text-anchor="middle" font-size="15" font-weight="bold" fill="#7b1fa2">Inline Metal Shader (MSL)</text>
+  <text x="745" y="244" text-anchor="middle" font-size="10" fill="#888">Compiled at runtime from C string literal</text>
+
+  <!-- Vertex shader -->
+  <rect x="590" y="258" width="310" height="90" rx="8" fill="#d1c4e9" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="745" y="280" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a148c">vertex_func(uint vertexID)</text>
+  <text x="610" y="300" font-size="10" fill="#333">→ 6 vertices (full-screen quad, 2 triangles)</text>
+  <text x="610" y="316" font-size="10" fill="#333">→ float4 positions[6] (NDC corners)</text>
+  <text x="610" y="332" font-size="10" fill="#333">→ float2 uvs[6] (texture coordinates)</text>
+  <text x="610" y="348" font-size="10" fill="#333">→ VertexOut { position, uv }</text>
+
+  <!-- Fragment shader -->
+  <rect x="590" y="358" width="310" height="150" rx="8" fill="#d1c4e9" stroke="#7b1fa2" stroke-width="1.5"/>
+  <text x="745" y="380" text-anchor="middle" font-size="13" font-weight="bold" fill="#4a148c">fragment_func_nv12(VertexIn in)</text>
+  <text x="610" y="400" font-size="10" fill="#333">Inputs: yTex (R8Unorm), uvTex (RG8Unorm)</text>
+  <text x="610" y="418" font-size="10" fill="#333">1. y = yTex.sample(uv).r</text>
+  <text x="610" y="434" font-size="10" fill="#333">2. uv = uvTex.sample(uv).rg</text>
+  <text x="610" y="450" font-size="10" fill="#333">3. u = uv.x − 0.5, v = uv.y − 0.5</text>
+  <text x="610" y="466" font-size="10" fill="#333">4. BT.709 matrix: R = Y + 1.772·V</text>
+  <text x="610" y="482" font-size="10" fill="#333">   G = Y − 0.333·U − 0.714·V</text>
+  <text x="610" y="498" font-size="10" fill="#333">   B = Y + 1.402·U</text>
+  <text x="610" y="516" font-size="10" fill="#333">→ return float4(B, G, R, 1.0)</text>
+
+  <!-- C API -->
+  <rect x="40" y="540" width="300" height="160" rx="8" fill="#fce4ec" stroke="#c62828" stroke-width="1.5"/>
+  <text x="190" y="563" text-anchor="middle" font-size="13" font-weight="bold" fill="#c62828">C API (extern "C")</text>
+
+  <rect x="55" y="575" width="270" height="28" rx="4" fill="#f8bbd0" stroke="#c62828" stroke-width="0.5"/>
+  <text x="190" y="593" text-anchor="middle" font-size="11" fill="#333">render_init(title, w, h)</text>
+
+  <rect x="55" y="608" width="270" height="28" rx="4" fill="#f8bbd0" stroke="#c62828" stroke-width="0.5"/>
+  <text x="190" y="626" text-anchor="middle" font-size="11" fill="#333">render_update(ctx, nv12Buffer)</text>
+
+  <rect x="55" y="641" width="270" height="28" rx="4" fill="#f8bbd0" stroke="#c62828" stroke-width="0.5"/>
+  <text x="190" y="659" text-anchor="middle" font-size="11" fill="#333">render_poll_events(ctx) → bool</text>
+
+  <rect x="55" y="674" width="270" height="28" rx="4" fill="#f8bbd0" stroke="#c62828" stroke-width="0.5"/>
+  <text x="190" y="692" text-anchor="middle" font-size="11" fill="#333">render_destroy(ctx)</text>
+
+  <!-- render_update flow -->
+  <rect x="370" y="540" width="550" height="310" rx="10" fill="#e0f2f1" stroke="#00838f" stroke-width="2"/>
+  <text x="645" y="565" text-anchor="middle" font-size="14" font-weight="bold" fill="#00838f">render_update() — Per-Frame Render Pipeline</text>
+
+  <!-- Step boxes -->
+  <rect x="390" y="580" width="240" height="45" rx="6" fill="#b2dfdb" stroke="#00838f" stroke-width="1"/>
+  <text x="510" y="598" text-anchor="middle" font-size="11" font-weight="bold" fill="#004d40">1. Lock pixel buffer (readOnly)</text>
+  <text x="510" y="616" text-anchor="middle" font-size="10" fill="#333">CVPixelBufferLockBaseAddress</text>
+
+  <rect x="660" y="580" width="240" height="45" rx="6" fill="#b2dfdb" stroke="#00838f" stroke-width="1"/>
+  <text x="780" y="598" text-anchor="middle" font-size="11" font-weight="bold" fill="#004d40">2. Create Metal textures from NV12</text>
+  <text x="780" y="616" text-anchor="middle" font-size="10" fill="#333">CVMetalTextureCacheCreateTextureFromImage</text>
+
+  <rect x="390" y="635" width="240" height="45" rx="6" fill="#b2dfdb" stroke="#00838f" stroke-width="1"/>
+  <text x="510" y="653" text-anchor="middle" font-size="11" font-weight="bold" fill="#004d40">3. Y plane → R8Unorm (1920×1080)</text>
+  <text x="510" y="671" text-anchor="middle" font-size="10" fill="#333">plane 0, full resolution</text>
+
+  <rect x="660" y="635" width="240" height="45" rx="6" fill="#b2dfdb" stroke="#00838f" stroke-width="1"/>
+  <text x="780" y="653" text-anchor="middle" font-size="11" font-weight="bold" fill="#004d40">4. UV plane → RG8Unorm (960×540)</text>
+  <text x="780" y="671" text-anchor="middle" font-size="10" fill="#333">plane 1, half resolution, interleaved</text>
+
+  <rect x="390" y="690" width="510" height="45" rx="6" fill="#b2dfdb" stroke="#00838f" stroke-width="1"/>
+  <text x="645" y="708" text-anchor="middle" font-size="11" font-weight="bold" fill="#004d40">5. Unlock pixel buffer, extract MTLTexture pointers</text>
+  <text x="645" y="726" text-anchor="middle" font-size="10" fill="#333">CVMetalTextureGetTexture → id&lt;MTLTexture&gt;</text>
+
+  <rect x="390" y="745" width="510" height="45" rx="6" fill="#b2dfdb" stroke="#00838f" stroke-width="1"/>
+  <text x="645" y="763" text-anchor="middle" font-size="11" font-weight="bold" fill="#004d40">6. Build render pass, encode commands</text>
+  <text x="645" y="781" text-anchor="middle" font-size="10" fill="#333">setPipelineState → setFragmentTexture(0, Y) → setFragmentTexture(1, UV)</text>
+  <text x="645" y="795" text-anchor="middle" font-size="10" fill="#333">drawPrimitives(triangle, vertexCount: 6)</text>
+
+  <rect x="390" y="800" width="510" height="40" rx="6" fill="#b2dfdb" stroke="#00838f" stroke-width="1"/>
+  <text x="645" y="816" text-anchor="middle" font-size="11" font-weight="bold" fill="#004d40">7. presentDrawable → commit command buffer</text>
+  <text x="645" y="832" text-anchor="middle" font-size="10" fill="#333">CAMetalLayer displays via displaySync</text>
+
+  <!-- Arrows between steps -->
+  <line x1="510" y1="625" x2="510" y2="635" stroke="#00838f" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+  <line x1="780" y1="625" x2="780" y2="635" stroke="#00838f" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+  <line x1="645" y1="675" x2="645" y2="690" stroke="#00838f" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+  <line x1="645" y1="735" x2="645" y2="745" stroke="#00838f" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+  <line x1="645" y1="790" x2="645" y2="800" stroke="#00838f" stroke-width="1.5" marker-end="url(#arrowTeal)"/>
+
+  <!-- Color space note -->
+  <rect x="40" y="720" width="300" height="100" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+  <text x="190" y="743" text-anchor="middle" font-size="12" font-weight="bold" fill="#f57f17">Color Space Notes</text>
+  <text x="55" y="763" font-size="10" fill="#333">Camera outputs FULL-RANGE NV12:</text>
+  <text x="55" y="779" font-size="10" fill="#333">  Y: 0–255, UV: 0–255</text>
+  <text x="55" y="795" font-size="10" fill="#333">BT.709 color space (HD standard)</text>
+  <text x="55" y="811" font-size="10" fill="#333">Output: BGRA8Unorm (macOS native)</text>
+
+</svg>

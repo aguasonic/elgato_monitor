@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>com.latency.ultra-low-latency-pipeline</string>
+    <key>CFBundleName</key>
+    <string>UltraLowLatencyPipeline</string>
+    <key>CFBundleVersion</key>
+    <string>1.0</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleIconName</key>
+    <string>ElGato_Monitor</string>
+    <!-- Crucial: The TCC Privacy Prompt Message String -->
+    <key>NSCameraUsageDescription</key>
+    <string>This application requires direct hardware camera access to encode real-time video streams below 10ms.</string>
+</dict>
+</plist>
+
